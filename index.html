@@ -88,13 +88,13 @@ section{padding:110px 0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
 .field label{font-size:14px;font-weight:600;color:var(--ink)}
-.field input,.field select{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #CFCAC0;border-radius:10px;background:#fff;color:var(--ink)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #CFCAC0;border-radius:10px;background:#fff;color:var(--ink)}
 .field small{font-size:13px;color:var(--muted)}
 input:focus,select:focus,button:focus,a:focus{outline:2px solid var(--accent);outline-offset:2px}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;margin:6px 0 18px}
 .consent input{width:20px;height:20px;margin-top:2px;flex:0 0 20px;accent-color:var(--accent)}
-#hp-form button{width:100%;justify-content:center;cursor:pointer;font:inherit;font-weight:600}
-#hp-msg{font-size:14px;color:#9A3412;margin:0 0 12px}
+#hp-form button,#mission-form button{width:100%;justify-content:center;cursor:pointer;font:inherit;font-weight:600}
+#hp-msg,#mi-msg{font-size:14px;color:#9A3412;margin:0 0 12px}
 .contact{position:relative;color:#fff;overflow:hidden}
 .contact .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,36,58,.92),rgba(20,36,58,.55))}
@@ -114,7 +114,7 @@ footer a{color:var(--muted)}
 <header><div class="wrap nav">
 <a class="brand" href="#top"><img src="favicon.svg" width="32" height="32" alt="">Hoplite Partners</a>
 <nav aria-label="Navigation principale"><ul><li><a href="#profils">Profils</a></li><li><a href="#methode">Méthode</a></li><li><a href="#tarif">Honoraires</a></li><li><a href="#candidats">Candidats</a></li></ul></nav>
-<a class="btn btn-primary" href="#contact" style="padding:11px 22px;font-size:15px">Confier une recherche</a>
+<a class="btn btn-primary" href="#mission" style="padding:11px 22px;font-size:15px">Confier une recherche</a>
 </div></header>
 
 <main id="top">
@@ -123,7 +123,7 @@ footer a{color:var(--muted)}
 <p class="eyebrow">Chasse de têtes défense · Europe</p>
 <h1 style="margin-top:18px">Ceux qui arment l’Europe recrutent ici.</h1>
 <p class="lead" style="margin-top:24px;max-width:560px">Nous trouvons les meilleurs profils de la défense pour les startups et les industriels européens : officiers en transition, réservistes, ingénieurs et experts de l’armement. Une recherche propulsée par l’IA, payée uniquement au résultat.</p>
-<div class="ctas"><a class="btn btn-primary" href="#contact">Confier une recherche →</a><a class="btn btn-ghost" href="#candidats">Déposer mon profil</a></div>
+<div class="ctas"><a class="btn btn-primary" href="#mission">Confier une recherche →</a><a class="btn btn-ghost" href="#candidats">Déposer mon profil</a></div>
 <div class="trust"><span>12 % au résultat</span><span>Aucun acompte</span><span>Garantie 3 mois</span></div>
 </div>
 <div class="hero-img"><img src="https://images.unsplash.com/photo-1767367869683-964f79c00c89?w=1200&q=78&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1767367869683-964f79c00c89?w=700&q=78&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1767367869683-964f79c00c89?w=1200&q=78&auto=format&fit=crop 1200w" sizes="(max-width: 900px) 100vw, 45vw" alt="Militaire en tenue de combat, en extérieur" fetchpriority="high" style="object-position:55% 30%"></div>
@@ -140,7 +140,7 @@ footer a{color:var(--muted)}
 <p class="eyebrow">Comment pouvons-nous vous aider ?</p>
 <h2 style="margin-top:14px;max-width:820px">Les meilleurs profils de la défense ne postulent pas. Nous allons les chercher.</h2>
 <div class="help">
-<a href="#contact"><p class="eyebrow">Entreprises</p><h3>Je recrute un profil clé</h3><p>Business development, relations institutionnelles, product, opérations : nous ciblons les profils qui connaissent le terrain et vos clients.</p><p class="go">Confier une recherche →</p></a>
+<a href="#mission"><p class="eyebrow">Entreprises</p><h3>Je recrute un profil clé</h3><p>Business development, relations institutionnelles, product, opérations : nous ciblons les profils qui connaissent le terrain et vos clients.</p><p class="go">Confier une recherche →</p></a>
 <a href="#candidats"><p class="eyebrow">Candidats</p><h3>Je prépare ma transition</h3><p>Militaire d’active, réserviste ou ancien de l’industrie : déposez un profil confidentiel, jamais publié ni transmis sans votre accord.</p><p class="go">Déposer mon profil →</p></a>
 </div>
 </div></section>
@@ -162,10 +162,10 @@ footer a{color:var(--muted)}
 <p class="eyebrow">Notre méthode</p>
 <h2 style="margin-top:14px">L’IA élargit la recherche. Le jugement fait la sélection.</h2>
 <p class="lead" style="margin-top:22px">L’IA cartographie le marché, classe les profils et personnalise chaque approche. Chaque profil est validé par un officier avant de vous être présenté.</p>
-<a class="btn btn-primary" href="#contact" style="margin-top:32px">Parler de votre besoin →</a>
+<a class="btn btn-primary" href="#mission" style="margin-top:32px">Lancer une recherche →</a>
 </div>
 <ol class="steps">
-<li><span class="n">01</span><div><h3>Cadrage</h3><p>30 minutes pour définir le poste, les critères indispensables et le contexte.</p></div></li>
+<li><span class="n">01</span><div><h3>Commande en ligne</h3><p>Vous décrivez le poste, joignez la fiche de poste et validez la commande dans le formulaire. Pas de rendez-vous nécessaire.</p></div></li>
 <li><span class="n">02</span><div><h3>Cartographie</h3><p>L’IA identifie et classe les profils pertinents dans notre vivier et notre réseau.</p></div></li>
 <li><span class="n">03</span><div><h3>Approche ciblée</h3><p>Les profils les plus pertinents reçoivent une approche personnalisée et confidentielle.</p></div></li>
 <li><span class="n">04</span><div><h3>Présentation</h3><p>Une sélection de profils validés, d’abord anonymisés.</p></div></li>
@@ -192,6 +192,51 @@ footer a{color:var(--muted)}
 <div><b>03</b><p>Respect des obligations déontologiques de départ des militaires.</p></div>
 <div><b>04</b><p>Données traitées selon le RGPD et conservées 24 mois au plus.</p></div>
 </div>
+</div></section>
+
+<section id="mission"><div class="wrap split">
+<div style="position:sticky;top:110px">
+<p class="eyebrow">Entreprises</p>
+<h2 style="margin-top:14px">Lancez une recherche en 5 minutes.</h2>
+<p class="lead" style="margin-top:22px">Décrivez le poste, joignez la fiche de poste et validez la commande. La mission démarre aussitôt, sans rendez-vous ni acompte.</p>
+<ul style="margin:28px 0 0;padding-left:20px;line-height:1.9">
+<li>12 % HT de la rémunération annuelle brute, uniquement en cas de recrutement</li>
+<li>Aucun acompte, aucun minimum</li>
+<li>Garantie de remplacement de 3 mois</li>
+<li>Un récapitulatif vous est envoyé par e-mail : il vaut bon de commande</li>
+</ul>
+</div>
+<form id="mission-form" class="form-card" novalidate>
+<div class="row">
+<div class="field"><label for="m-societe">Société *</label><input id="m-societe" name="societe" required autocomplete="organization"></div>
+<div class="field"><label for="m-siren">SIREN *</label><input id="m-siren" name="siren" required inputmode="numeric" placeholder="9 chiffres"></div>
+</div>
+<div class="row">
+<div class="field"><label for="m-nom">Nom et prénom *</label><input id="m-nom" name="contact_nom" required autocomplete="name"></div>
+<div class="field"><label for="m-fonction">Fonction *</label><input id="m-fonction" name="contact_fonction" required placeholder="ex. CEO, DRH"></div>
+</div>
+<div class="row">
+<div class="field"><label for="m-email">E-mail professionnel *</label><input id="m-email" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="m-tel">Téléphone</label><input id="m-tel" name="telephone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="row">
+<div class="field"><label for="m-poste">Intitulé du poste *</label><input id="m-poste" name="poste" required placeholder="ex. Business developer défense"></div>
+<div class="field"><label for="m-nb">Nombre de postes</label><select id="m-nb" name="nb_postes"><option>1</option><option>2</option><option>3</option><option>4 ou plus</option></select></div>
+</div>
+<div class="row">
+<div class="field"><label for="m-lieu">Lieu *</label><input id="m-lieu" name="lieu" required placeholder="ex. Paris, hybride"></div>
+<div class="field"><label for="m-salaire">Rémunération annuelle brute (k€) *</label><input id="m-salaire" name="salaire" required placeholder="ex. 80–95"></div>
+</div>
+<div class="row">
+<div class="field"><label for="m-date">Prise de poste souhaitée</label><input id="m-date" name="date_prise_poste" type="date"></div>
+<div class="field"><label for="m-fiche">Fiche de poste (PDF ou Word, 5 Mo max)</label><input id="m-fiche" name="fiche" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
+</div>
+<div class="field"><label for="m-desc">Vos besoins *</label><textarea id="m-desc" name="description" rows="5" required placeholder="Missions, critères indispensables, profil idéal, contexte de l’équipe…"></textarea><small>Sans fiche de poste, décrivez le poste ici en quelques lignes.</small></div>
+<div class="consent"><input id="m-cgv" name="cgv" type="checkbox"><label for="m-cgv">J’ai lu et j’accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de recrutement</a>, et je commande cette mission : honoraires de 12 % HT de la rémunération annuelle brute du candidat recruté, dus uniquement en cas de recrutement.</label></div>
+<div class="consent"><input id="m-hab" name="habilite" type="checkbox"><label for="m-hab">Je déclare être habilité(e) à engager la société pour cette commande.</label></div>
+<p id="mi-msg" role="status"></p>
+<button type="submit" class="btn btn-primary">Commander la recherche →</button>
+</form>
 </div></section>
 
 <section id="candidats"><div class="wrap split">
@@ -254,15 +299,15 @@ footer a{color:var(--muted)}
 <section id="contact" class="contact">
 <img class="bg" src="https://images.unsplash.com/photo-1559736220-66fc1882555d?w=1800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1559736220-66fc1882555d?w=900&q=75&auto=format&fit=crop 900w, https://images.unsplash.com/photo-1559736220-66fc1882555d?w=1800&q=75&auto=format&fit=crop 1800w" sizes="(max-width: 800px) 100vw, 40vw" alt="Silhouettes de militaires au coucher du soleil, hélicoptère en vol" loading="lazy" decoding="async" style="object-position:50% 55%">
 <div class="wrap">
-<p class="eyebrow" style="color:#E0A774">Contact</p>
-<h2 style="margin-top:14px">Un poste clé à pourvoir ? Parlons-en 30 minutes.</h2>
-<div class="ctas"><a class="btn btn-primary" href="mailto:thomas@minerve.ai?subject=Recherche%20Hoplite%20Partners">Confier une recherche →</a><a href="mailto:thomas@minerve.ai" style="color:#fff;align-self:center;font-weight:500">thomas@minerve.ai</a></div>
+<p class="eyebrow" style="color:#E0A774">Entreprises</p>
+<h2 style="margin-top:14px">Un poste clé à pourvoir ? Lancez la recherche dès maintenant.</h2>
+<div class="ctas"><a class="btn btn-primary" href="#mission">Confier une recherche →</a><a href="mailto:thomas@minerve.ai" style="color:#fff;align-self:center;font-weight:500">thomas@minerve.ai</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
 <span>© 2026 Hoplite Partners, une marque de Minerve · Paris</span>
-<span>Photos : Unsplash · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span>
+<span>Photos : Unsplash · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgv.html">Conditions générales</a></span>
 </div></footer>
 <script>
 (function(){
@@ -285,6 +330,39 @@ footer a{color:var(--muted)}
     fetch('https://hook.eu1.make.com/9pankt1w18zaak69fv0p6oeabfy8lany',{method:'POST',mode:'no-cors',body:d})
       .then(function(){ f.innerHTML='<p style="margin:0;font-size:18px;line-height:1.5"><strong>Merci, votre profil est enregistré.</strong><br>Un e-mail de confirmation vient de vous être envoyé. Vous ne serez contacté que si un poste correspond à votre parcours.</p>'; })
       .catch(function(){ b.disabled=false; b.textContent='Déposer mon profil →'; m.textContent='L’envoi a échoué. Réessayez, ou écrivez à thomas@minerve.ai.'; });
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('mission-form'), m=document.getElementById('mi-msg');
+  if(!f) return;
+  function err(t,el){ m.textContent=t; if(el) el.focus(); }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var req=[['societe','la société'],['contact_nom','votre nom'],['contact_fonction','votre fonction'],['poste','l’intitulé du poste'],['lieu','le lieu'],['salaire','la rémunération envisagée'],['description','vos besoins']];
+    for(var i=0;i<req.length;i++){ var el=f[req[i][0]]; if(!el.value.trim()) return err('Merci d’indiquer '+req[i][1]+'.', el); }
+    var siren=f.siren.value.replace(/\s/g,'');
+    if(!/^\d{9}$/.test(siren)) return err('Le SIREN doit compter 9 chiffres.', f.siren);
+    var email=f.email.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err('Merci d’indiquer une adresse e-mail valide.', f.email);
+    var fiche=f.fiche.files[0];
+    if(fiche){
+      if(!/\.(pdf|docx?)$/i.test(fiche.name)) return err('La fiche de poste doit être au format PDF ou Word.', f.fiche);
+      if(fiche.size>5*1024*1024) return err('La fiche de poste dépasse 5 Mo.', f.fiche);
+    }
+    if(!f.cgv.checked) return err('Merci d’accepter les conditions générales pour commander la mission.', f.cgv);
+    if(!f.habilite.checked) return err('Merci de confirmer que vous êtes habilité(e) à engager la société.', f.habilite);
+    var d=new FormData();
+    ['societe','contact_nom','contact_fonction','telephone','poste','nb_postes','lieu','salaire','date_prise_poste','description'].forEach(function(k){ d.append(k,(f[k].value||'').trim()); });
+    d.append('siren',siren); d.append('email',email);
+    d.append('cgv_acceptees','oui'); d.append('habilite','oui'); d.append('cgv_version','2026-12-19');
+    d.append('ts',new Date().toISOString()); d.append('source','hoplitepartners.com');
+    if(fiche) d.append('fiche',fiche,fiche.name);
+    var b=f.querySelector('button'); b.disabled=true; b.textContent='Envoi…';
+    fetch('https://hook.eu1.make.com/nbv3yqledzd7xlbj2cp7cni4hjdflhkm',{method:'POST',mode:'no-cors',body:d})
+      .then(function(){ f.innerHTML='<p style="margin:0;font-size:18px;line-height:1.55;color:#14202E"><strong>Merci, votre commande est enregistrée.</strong><br>La recherche démarre. Un récapitulatif, qui vaut bon de commande, vient de vous être envoyé par e-mail.</p>'; })
+      .catch(function(){ b.disabled=false; b.textContent='Commander la recherche →'; err('L’envoi a échoué. Réessayez, ou écrivez à thomas@minerve.ai.'); });
   });
 })();
 </script>
