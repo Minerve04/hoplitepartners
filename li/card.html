@@ -1,0 +1,28 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#111;height:100%}
+body{display:flex;align-items:center;justify-content:center}
+#c{position:relative;width:760px;height:760px;overflow:hidden;background:#14243A;font-family:Inter,sans-serif}
+#c img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#c .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,36,58,.55) 0%,rgba(20,36,58,.05) 30%,rgba(20,36,58,.35) 50%,rgba(14,26,44,.94) 78%,rgba(14,26,44,.98) 100%)}
+.top{position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:14px;color:#fff}
+.top img{width:52px;height:52px;border-radius:6px}
+.top b{display:block;font-size:17px;letter-spacing:.08em}
+.top span{font-size:14px;color:#E0A774}
+.txt{position:absolute;left:44px;right:44px;bottom:110px}
+.bar{width:54px;height:4px;background:#C98146;margin-bottom:18px}
+.eye{color:#E0A774;font-weight:600;font-size:17px;letter-spacing:.12em;margin-bottom:14px}
+h1{font-family:Fraunces,serif;font-weight:600;color:#fff;font-size:52px;line-height:1.08;margin:0}
+.ft{position:absolute;left:44px;right:44px;bottom:36px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(224,167,116,.6);padding-top:18px;color:#fff;font-weight:600;font-size:18px}
+.ft i{font-style:normal;background:#C98146;color:#fff;padding:9px 18px;border-radius:999px;font-size:16px}
+</style></head><body><div id="c"><img class="bg" id="bg" alt=""><div class="sh"></div>
+<div class="top"><img src="logo.png" alt=""><div><b>HOPLITE PARTNERS</b><span>Chasse de têtes défense · Europe</span></div></div>
+<div class="txt"><div class="bar"></div><div class="eye" id="eye"></div><h1 id="h"></h1></div>
+<div class="ft"><span>hoplitepartners.com</span><i id="cta"></i></div></div>
+<script>
+const D=[{"eye": "LANCEMENT", "head": "Ceux qui arment l'Europe recrutent ici.", "cta": "Suivez la page", "ph": "1768106047915-d5065b18352d"}, {"eye": "VIVIER · ANCIENS MILITAIRES", "head": "Votre expérience opérationnelle vaut de l'or.", "cta": "Déposez votre CV", "ph": "1759167625071-069dc252702f"}, {"eye": "POUR LES RECRUTEURS", "head": "Une recherche lancée en 5 minutes. Sans appel.", "cta": "Commandez une mission", "ph": "1791472656330-4a0aa36c8af9"}, {"eye": "MARCHÉ", "head": "Le réarmement se joue aussi sur les RH.", "cta": "Suivez la page", "ph": "1767719618628-4a1271ed8ef5"}, {"eye": "VIVIER · INGÉNIEURS", "head": "Ingénieurs : la deftech vous cherche.", "cta": "Déposez votre CV", "ph": "1581092163144-b7ae3c00adbc"}, {"eye": "STARTUPS DEFTECH", "head": "Votre premier chef de programme ne se trouve pas sur un job board.", "cta": "Commandez une mission", "ph": "1776679156575-c530382b39b6"}, {"eye": "MÉTHODE", "head": "L'IA pour couvrir tout le marché. L'humain pour décider.", "cta": "Suivez la page", "ph": "1714255288526-cc155b548aac"}, {"eye": "VIVIER · RÉSERVISTES", "head": "Réservistes : votre double vie est un atout.", "cta": "Déposez votre CV", "ph": "1541513982013-5dc4f56697f9"}, {"eye": "GARANTIE", "head": "Si ça ne marche pas, nous recommençons.", "cta": "Commandez une mission", "ph": "1777264935754-aa53096c2d68"}, {"eye": "DÉONTOLOGIE", "head": "La discrétion est notre premier livrable.", "cta": "Suivez la page", "ph": "1743412059152-d577187040c1"}, {"eye": "VIVIER · DIRIGEANTS", "head": "Dirigeants : les meilleures opportunités ne sont jamais publiées.", "cta": "Déposez votre CV", "ph": "1775492783108-5714035b298b"}, {"eye": "POURQUOI HOPLITE", "head": "Dans la phalange, chacun protège son voisin.", "cta": "Suivez la page", "ph": "1767032472072-3568a0df25da"}];
+const i=Math.max(1,Math.min(D.length,+(new URLSearchParams(location.search).get('i')||1)))-1,d=D[i];
+document.getElementById('bg').src='https://images.unsplash.com/photo-'+d.ph+'?w=1600&q=80&auto=format&fit=crop';
+document.getElementById('eye').textContent=d.eye;document.getElementById('h').textContent=d.head;document.getElementById('cta').textContent=d.cta+' →';
+</script></body></html>
