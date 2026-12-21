@@ -93,7 +93,7 @@ input:focus,select:focus,button:focus,a:focus{outline:2px solid var(--accent);ou
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;margin:6px 0 18px}
 .consent input{width:20px;height:20px;margin-top:2px;flex:0 0 20px;accent-color:var(--accent)}
 #hp-form button,#mission-form button{width:100%;justify-content:center;cursor:pointer;font:inherit;font-weight:600}
-#hp-msg,#mi-msg{font-size:14px;color:#9A3412;margin:0 0 12px}
+#hp-msg,#mi-msg{font-size:14px;color:#9A3412;margin:0 0 12px}#hp-msg:not(:empty){background:#FDF1E7;border:1px solid #E9B98F;border-radius:10px;padding:12px 14px;font-weight:500}
 .contact{position:relative;color:#fff;overflow:hidden}
 .contact .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,36,58,.92),rgba(20,36,58,.55))}
@@ -136,7 +136,7 @@ footer a{color:var(--muted)}
 <div class="field"><label for="f-email">E-mail personnel *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="prenom.nom@exemple.fr"></div>
 <div class="field"><label for="f-linkedin">Profil LinkedIn</label><input id="f-linkedin" name="linkedin" type="url" placeholder="linkedin.com/in/…"></div>
 </div>
-<div class="field"><label for="f-cv">CV (PDF ou Word, 5 Mo max) *</label><input id="f-cv" name="cv" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><small>Retirez de votre CV toute information classifiée ou sensible (unité précise, opérations, habilitation).</small></div>
+<div class="field"><label for="f-cv">CV (PDF, Word, ODT ou photo, 4 Mo max) *</label><input id="f-cv" name="cv" type="file" required accept=".pdf,.doc,.docx,.odt,.rtf,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,application/rtf,image/jpeg,image/png"><small>Retirez de votre CV toute information classifiée ou sensible (unité précise, opérations, habilitation).</small></div>
 <div class="row">
 <div class="field"><label for="f-profil">Situation</label><select id="f-profil" name="situation"><option>Militaire d’active</option>
 <option>Réserviste</option>
@@ -210,23 +210,28 @@ footer a{color:var(--muted)}
 (function(){
   var f=document.getElementById('hp-form'), m=document.getElementById('hp-msg');
   if(!f) return;
+  var MAIL='julie@hoplitepartners.com', HOOK='https://hook.eu1.make.com/9pankt1w18zaak69fv0p6oeabfy8lany';
+  function err(t, el){ m.innerHTML=t+'<br>Vous pouvez aussi envoyer votre CV directement à <a href="mailto:'+MAIL+'?subject=Candidature%20Hoplite%20Partners">'+MAIL+'</a>.'; m.scrollIntoView({behavior:'smooth',block:'center'}); if(el) try{el.focus({preventScroll:true});}catch(x){} }
   f.addEventListener('submit', function(e){
     e.preventDefault();
+    m.textContent='';
     var email=f.email.value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ m.textContent='Merci d’indiquer une adresse e-mail valide.'; f.email.focus(); return; }
-    if(!f.consentement.checked){ m.textContent='Merci de cocher la case de consentement pour déposer votre profil.'; return; }
-    var cv=f.cv.files[0];
-    if(!cv){ m.textContent='Merci de joindre votre CV (PDF ou Word).'; f.cv.focus(); return; }
-    if(!/\.(pdf|docx?)$/i.test(cv.name)){ m.textContent='Le CV doit être au format PDF ou Word.'; f.cv.focus(); return; }
-    if(cv.size>5*1024*1024){ m.textContent='Le CV dépasse 5 Mo. Merci d’envoyer un fichier plus léger.'; f.cv.focus(); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err('Merci d’indiquer une adresse e-mail valide.', f.email); return; }
+    var cv=f.cv.files && f.cv.files[0];
+    if(!cv){ err('Merci de joindre votre CV.', f.cv); return; }
+    var okExt=/\.(pdf|docx?|odt|rtf|jpe?g|png)$/i.test(cv.name), okMime=/pdf|word|opendocument\.text|rtf|image\/(jpeg|png)/i.test(cv.type||'');
+    if(!okExt && !okMime){ err('Le CV doit être au format PDF, Word, ODT ou photo (JPG, PNG).', f.cv); return; }
+    if(cv.size>4*1024*1024){ err('Votre CV fait '+(cv.size/1048576).toFixed(1).replace('.',',')+' Mo : la limite est de 4 Mo. Enregistrez-le en PDF « taille réduite » puis réessayez.', f.cv); return; }
+    if(!f.consentement.checked){ err('Merci de cocher la case de consentement (en bas du formulaire) pour déposer votre profil.', f.consentement); return; }
+    var name=cv.name; if(!/\.[a-z0-9]{2,5}$/i.test(name)){ var t=cv.type||''; name+= /pdf/.test(t)?'.pdf':/png/.test(t)?'.png':/jpe?g/.test(t)?'.jpg':/opendocument/.test(t)?'.odt':/rtf/.test(t)?'.rtf':'.docx'; }
     var d=new FormData();
-    ['email','linkedin','situation','specialite','poste','zone','salaire','disponibilite'].forEach(function(k){ d.append(k, (f[k].value||'').trim()); });
-    d.append('consentement','oui'); d.append('newsletter', f.vitrine.checked?'oui':'non'); d.append('ts', new Date().toISOString()); d.append('source','hoplitepartners.com');
-    d.append('cv', cv, cv.name);
+    ['email','linkedin','situation','specialite','poste','zone','salaire','disponibilite'].forEach(function(k){ d.append(k, ((f[k]&&f[k].value)||'').trim()); });
+    d.append('consentement','oui'); d.append('newsletter', (f.vitrine&&f.vitrine.checked)?'oui':'non'); d.append('ts', new Date().toISOString()); d.append('source','hoplitepartners.com'+location.pathname); d.append('ua', navigator.userAgent.slice(0,200));
+    d.append('cv', cv, name);
     var b=f.querySelector('button'); b.disabled=true; b.textContent='ENVOI…';
-    fetch('https://hook.eu1.make.com/9pankt1w18zaak69fv0p6oeabfy8lany',{method:'POST',mode:'no-cors',body:d})
-      .then(function(){ f.innerHTML='<p style="margin:0;font-size:18px;line-height:1.5"><strong>Merci, votre profil est enregistré.</strong><br>Un e-mail de confirmation vient de vous être envoyé. Vous ne serez contacté que si un poste correspond à votre parcours.</p>'; })
-      .catch(function(){ b.disabled=false; b.textContent='Déposer mon profil →'; m.textContent='L’envoi a échoué. Réessayez, ou écrivez à thomas@minerve.ai.'; });
+    function fail(){ b.disabled=false; b.textContent='Déposer mon profil →'; err('L’envoi a échoué (connexion interrompue). Réessayez dans un instant.'); }
+    function done(){ f.innerHTML='<p style="margin:0;font-size:18px;line-height:1.5"><strong>Merci, votre profil est enregistré.</strong><br>Un e-mail de confirmation vient de vous être envoyé (pensez à regarder vos indésirables). Vous ne serez contacté que si un poste correspond à votre parcours.</p>'; f.scrollIntoView({behavior:'smooth',block:'center'}); }
+    fetch(HOOK,{method:'POST',mode:'no-cors',body:d}).then(done).catch(fail);
   });
 })();
 </script>
