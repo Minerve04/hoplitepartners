@@ -186,6 +186,7 @@ footer a{color:var(--muted)}
 </div>
 <div class="field"><label for="m-desc">Vos besoins *</label><textarea id="m-desc" name="description" rows="5" required placeholder="Missions, critères indispensables, profil idéal, contexte de l’équipe…"></textarea><small>Sans fiche de poste, décrivez le poste ici en quelques lignes.</small></div>
 <div class="consent"><input id="m-cgv" name="cgv" type="checkbox"><label for="m-cgv">J’ai lu et j’accepte les <a href="/cgv.html" target="_blank" rel="noopener">conditions générales de recrutement</a>, et je commande cette mission : honoraires de 12 % HT de la rémunération annuelle brute du candidat recruté, dus uniquement en cas de recrutement.</label></div>
+<div class="consent"><input id="m-nl" name="vitrine" type="checkbox"><label for="m-nl">Facultatif : j’accepte que ce poste soit présenté <strong>sans le nom de la société</strong> dans La Relève, la lettre hebdomadaire de Hoplite Partners, pour élargir la recherche.</label></div>
 <div class="consent"><input id="m-hab" name="habilite" type="checkbox"><label for="m-hab">Je déclare être habilité(e) à engager la société pour cette commande.</label></div>
 <p id="mi-msg" role="status"></p>
 <button type="submit" class="btn btn-primary">Commander la recherche →</button>
@@ -230,7 +231,7 @@ footer a{color:var(--muted)}
     var d=new FormData();
     ['societe','contact_nom','contact_fonction','telephone','poste','nb_postes','lieu','salaire','date_prise_poste','description'].forEach(function(k){ d.append(k,(f[k].value||'').trim()); });
     d.append('siren',siren); d.append('email',email);
-    d.append('cgv_acceptees','oui'); d.append('habilite','oui'); d.append('cgv_version','2026-12-19');
+    d.append('newsletter', f.vitrine.checked?'oui':'non'); d.append('cgv_acceptees','oui'); d.append('habilite','oui'); d.append('cgv_version','2026-12-19');
     d.append('ts',new Date().toISOString()); d.append('source','hoplitepartners.com');
     if(fiche) d.append('fiche',fiche,fiche.name);
     var b=f.querySelector('button'); b.disabled=true; b.textContent='Envoi…';

@@ -173,6 +173,7 @@ footer a{color:var(--muted)}
 <option>Plus de 6 mois</option>
 <option>Je me renseigne</option></select></div>
 </div>
+<div class="consent"><input id="f-nl" name="vitrine" type="checkbox"><label for="f-nl">Facultatif : j’accepte qu’une fiche <strong>strictement anonyme</strong> de mon profil (situation, spécialité, poste visé, zone, disponibilité, sans nom ni unité) soit présentée aux recruteurs dans La Relève, la lettre hebdomadaire de Hoplite Partners. Révocable à tout moment.</label></div>
 <div class="consent"><input id="f-consent" name="consentement" type="checkbox"><label for="f-consent">J’accepte que Hoplite Partners conserve mon profil et mon CV pendant 24 mois pour me proposer des postes. Mon identité ne sera jamais transmise à une entreprise sans mon accord, et je peux demander la suppression de mon profil à tout moment. Mon CV fait l’objet d’une première analyse automatisée, toujours revue par une personne (<a href="/confidentialite.html" target="_blank" rel="noopener">en savoir plus</a>).</label></div>
 <p id="hp-msg" role="status"></p>
 <button type="submit" class="btn btn-primary">Déposer mon profil →</button>
@@ -220,7 +221,7 @@ footer a{color:var(--muted)}
     if(cv.size>5*1024*1024){ m.textContent='Le CV dépasse 5 Mo. Merci d’envoyer un fichier plus léger.'; f.cv.focus(); return; }
     var d=new FormData();
     ['email','linkedin','situation','specialite','poste','zone','salaire','disponibilite'].forEach(function(k){ d.append(k, (f[k].value||'').trim()); });
-    d.append('consentement','oui'); d.append('ts', new Date().toISOString()); d.append('source','hoplitepartners.com');
+    d.append('consentement','oui'); d.append('newsletter', f.vitrine.checked?'oui':'non'); d.append('ts', new Date().toISOString()); d.append('source','hoplitepartners.com');
     d.append('cv', cv, cv.name);
     var b=f.querySelector('button'); b.disabled=true; b.textContent='ENVOI…';
     fetch('https://hook.eu1.make.com/9pankt1w18zaak69fv0p6oeabfy8lany',{method:'POST',mode:'no-cors',body:d})

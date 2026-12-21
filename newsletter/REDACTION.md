@@ -29,3 +29,20 @@ Lettre RH défense de Hoplite Partners. Envoi automatique par Make le **mardi 08
 
 Ton : français clair, phrases courtes, vouvoiement, factuel, utile pour un militaire en transition comme pour un recruteur.
 Tous les e-mails Hoplite Partners sont signés « Julie ».
+
+## Rubriques vivier et recherches (à partir du n°2)
+Avant d'écrire, lancer le scénario Make **« Hoplite — Newsletter : export profils et recherches anonymisés »**
+(id 9331315, équipe 1721151, via l'outil Make `scenario_run`). Il renvoie :
+- `profils` : une ligne par candidat qui a donné son accord (colonne P du Vivier = oui), sans nom ni e-mail ;
+- `missions` : une ligne par recherche autorisée par le client (colonne R de Missions = oui), sans nom de société.
+
+Règles :
+- **« Profils disponibles » : 5 au maximum.** Priorité aux dépôts les plus récents et aux profils jamais présentés.
+  Une carte = référence (ex. HP-261219-1839), titre court, 2 lignes (situation, spécialité, poste visé, zone, disponibilité, fourchette).
+  Utiliser l'« ACCROCHE » si elle existe. Rester générique : aucune unité, opération, affectation, habilitation, âge ni détail qui permette de reconnaître la personne.
+  Appel à l'action : « Recruteurs : répondez avec la référence. »
+- **« Recherches en cours »** : poste, lieu, fourchette, type d'entreprise (champ ACCROCHE ENTREPRISE, sinon « entreprise de défense ») ; **jamais le nom de la société** ni un détail qui l'identifie.
+  Appel à l'action : « Ce poste vous correspond ? Déposez votre profil » (lien /candidats/).
+- Si une liste est vide, omettre la rubrique (ou garder un encart incitant à déposer son profil).
+- Si le scénario Make n'est pas accessible, écrire le numéro sans ces rubriques et le signaler dans le résumé final.
+- Ne pas recopier ces fiches ailleurs que dans la lettre.
