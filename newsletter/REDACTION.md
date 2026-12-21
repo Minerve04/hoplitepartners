@@ -23,6 +23,8 @@ Lettre RH défense de Hoplite Partners. Envoi automatique par Make le **mardi 08
 4. Archive web : copier en `newsletter/AAAA-MM-JJ.html` en remplaçant la balise robots par
    `<link rel="canonical" href="https://hoplitepartners.com/newsletter/AAAA-MM-JJ.html">`
    et `%%DESINSCRIPTION%%` par `https://hoplitepartners.com/newsletter/desinscription.html`.
+   Dans l'archive seulement, garder et mettre à jour la description, les balises `og:` et le bloc JSON-LD (titre, résumé, date, URL)
+   en reprenant l'archive du numéro précédent.
 5. `newsletter/index.html` : ajouter le numéro en tête de liste juste sous `<!--ARCHIVES-->`.
    `sitemap.xml` : ajouter l'URL de l'archive.
 6. Commit + push sur `main`.

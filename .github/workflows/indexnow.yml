@@ -1,0 +1,22 @@
+name: Prévenir Bing (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attendre la mise en ligne GitHub Pages
+        run: sleep 120
+      - name: Envoyer les URL du sitemap
+        run: |
+          KEY=0837ed0a989d71d3f8d6818272524837
+          grep -oP '(?<=<loc>)[^<]+' sitemap.xml | jq -R . | jq -s --arg k "$KEY" \
+            '{host:"hoplitepartners.com",key:$k,keyLocation:("https://hoplitepartners.com/"+$k+".txt"),urlList:.}' > body.json
+          curl --fail-with-body -sS -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json
