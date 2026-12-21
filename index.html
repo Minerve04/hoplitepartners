@@ -114,7 +114,7 @@ footer a{color:var(--muted)}
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#top"><img src="favicon.svg" width="32" height="32" alt="">Hoplite Partners</a>
-<nav aria-label="Navigation principale"><ul><li><a href="#profils">Profils</a></li><li><a href="#methode">Méthode</a></li><li><a href="#tarif">Honoraires</a></li><li><a href="/recruteurs/">Recruteurs</a></li><li><a href="/candidats/">Candidats</a></li></ul></nav>
+<nav aria-label="Navigation principale"><ul><li><a href="#profils">Profils</a></li><li><a href="#methode">Méthode</a></li><li><a href="#tarif">Honoraires</a></li><li><a href="/recruteurs/">Recruteurs</a></li><li><a href="/candidats/">Candidats</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></nav>
 <a class="btn btn-primary" href="#mission" style="padding:11px 22px;font-size:15px">Confier une recherche</a>
 </div></header>
 
@@ -297,6 +297,26 @@ footer a{color:var(--muted)}
 </div></section>
 
 
+<section id="newsletter" class="band"><div class="wrap split">
+<div>
+<p class="eyebrow">Newsletter RH défense</p>
+<h2 style="margin-top:14px">La Relève, chaque mardi.</h2>
+<p class="lead" style="margin-top:22px">Qui recrute dans la défense européenne, les profils les plus recherchés et un conseil concret pour réussir sa transition. Gratuit, 5 minutes de lecture.</p>
+<p style="margin-top:22px"><a class="link" href="/newsletter/">Voir les derniers numéros →</a></p>
+</div>
+<form id="nl-form" class="form-card nl-form" novalidate>
+<div class="field"><label for="nl-email">E-mail *</label><input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="prenom.nom@exemple.fr"></div>
+<div class="field"><label for="nl-profil">Vous êtes</label><select id="nl-profil" name="profil"><option>Militaire d’active ou réserviste</option>
+<option>Ancien militaire en transition</option>
+<option>Recruteur, RH ou dirigeant</option>
+<option>Industrie ou étatique</option>
+<option>Autre</option></select></div>
+<div class="consent" style="margin:0"><input id="nl-consent" name="consentement" type="checkbox"><label for="nl-consent">J’accepte de recevoir La Relève, la lettre hebdomadaire de Hoplite Partners. Désinscription en un clic dans chaque lettre (<a href="/confidentialite.html" target="_blank" rel="noopener">confidentialité</a>).</label></div>
+<p id="nl-msg" class="nl-msg" role="status"></p>
+<button type="submit" class="btn btn-primary">Je m’inscris →</button>
+</form>
+</div></section>
+
 <section id="contact" class="contact">
 <img class="bg" src="https://images.unsplash.com/photo-1559736220-66fc1882555d?w=1800&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1559736220-66fc1882555d?w=900&q=75&auto=format&fit=crop 900w, https://images.unsplash.com/photo-1559736220-66fc1882555d?w=1800&q=75&auto=format&fit=crop 1800w" sizes="(max-width: 800px) 100vw, 40vw" alt="Silhouettes de militaires au coucher du soleil, hélicoptère en vol" loading="lazy" decoding="async" style="object-position:50% 55%">
 <div class="wrap">
@@ -308,7 +328,7 @@ footer a{color:var(--muted)}
 
 <footer><div class="wrap">
 <span>© 2026 Hoplite Partners, une marque de Minerve · Paris</span>
-<span>Photos : Unsplash · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgv.html">Conditions générales</a></span>
+<span>Photos : Unsplash · <a href="/newsletter/">Newsletter</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgv.html">Conditions générales</a></span>
 </div></footer>
 <script>
 (function(){
@@ -364,6 +384,25 @@ footer a{color:var(--muted)}
     fetch('https://hook.eu1.make.com/nbv3yqledzd7xlbj2cp7cni4hjdflhkm',{method:'POST',mode:'no-cors',body:d})
       .then(function(){ f.innerHTML='<p style="margin:0;font-size:18px;line-height:1.55;color:#14202E"><strong>Merci, votre commande est enregistrée.</strong><br>La recherche démarre. Un récapitulatif, qui vaut bon de commande, vient de vous être envoyé par e-mail.</p>'; })
       .catch(function(){ b.disabled=false; b.textContent='Commander la recherche →'; err('L’envoi a échoué. Réessayez, ou écrivez à thomas@minerve.ai.'); });
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('nl-form'); if(!f) return;
+  var m=document.getElementById('nl-msg');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email=f.email.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ m.textContent='Merci d’indiquer une adresse e-mail valide.'; f.email.focus(); return; }
+    if(!f.consentement.checked){ m.textContent='Merci de cocher la case pour recevoir la lettre.'; return; }
+    var d=new FormData();
+    d.append('action','inscription'); d.append('email',email); d.append('profil',f.profil.value);
+    d.append('consentement','oui'); d.append('source','hoplitepartners.com'+location.pathname); d.append('ts',new Date().toISOString());
+    var b=f.querySelector('button'); b.disabled=true; b.textContent='Envoi…';
+    fetch('https://hook.eu1.make.com/14oowugssgw3drtdh70bsd6reh4qvb5r',{method:'POST',mode:'no-cors',body:d})
+      .then(function(){ f.innerHTML='<p style="margin:0;font-size:18px;line-height:1.5;color:#14202E"><strong>C’est noté, merci !</strong><br>Un e-mail de bienvenue vient de vous être envoyé. Prochaine lettre : mardi, 8 h.</p>'; })
+      .catch(function(){ b.disabled=false; b.textContent='Je m’inscris →'; m.textContent='L’inscription a échoué. Réessayez dans un instant.'; });
   });
 })();
 </script>
